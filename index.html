@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خالد الجوكر — أكبر مكتبة نكت عربية ومصرية</title>
+  <meta name="description" content="موقع خالد الجوكر للضحك والفرفشة: أكثر من 129 نكتة مصرية وعربية مصنفة، بحث سريع، نكتة عشوائية، مفضلة، ووضع عرض النكت." />
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --card: #ffffff;
+      --border: #e6dfd5;
+      --fg: #1d1a16;
+      --muted: #665e55;
+      --primary: #d95d1e;
+      --primary-hover: #be4d14;
+      --primary-fg: #ffffff;
+      --error: #c62828;
+      --shadow: 0 2px 10px rgba(29, 26, 22, 0.05);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.22);
+      --header-bg: rgba(248, 246, 242, 0.92);
+    }
+
+    [data-theme="dark"] {
+      --bg: #141311;
+      --card: #1f1d1a;
+      --border: #332f29;
+      --fg: #f3efe9;
+      --muted: #a69d91;
+      --primary: #f07638;
+      --primary-hover: #ff8a4e;
+      --primary-fg: #141311;
+      --error: #ef5350;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --header-bg: rgba(20, 19, 17, 0.92);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Segoe UI', 'Noto Sans Arabic', 'Tahoma', 'Arial', system-ui, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--fg);
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+    .brand:hover .brand-icon { transform: rotate(6deg); }
+    .brand-title { font-size: 19px; font-weight: 900; line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: border-color 0.15s ease;
+    }
+    .btn-outline:hover { border-color: var(--primary); }
+
+    .btn-theme {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .btn-theme:hover { border-color: var(--primary); }
+
+    main { padding: 24px 0 36px; display: flex; flex-direction: column; gap: 22px; }
+
+    /* Hero */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero-copy { max-width: 560px; }
+    .hero-copy h1 { margin: 0 0 8px; font-size: 32px; font-weight: 900; line-height: 1.25; }
+    .hero-copy h1 span { color: var(--primary); }
+    .hero-copy p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .hero-copy strong { color: var(--fg); }
+
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(84px, 1fr)); gap: 10px; }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-val { font-size: 24px; font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .stat-val.accent { color: var(--primary); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .featured {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .featured-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .featured-tag { font-size: 12px; font-weight: 800; color: var(--primary); }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .user-tag { color: var(--primary); font-weight: 800; }
+    .featured-text {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.75;
+      min-height: 56px;
+    }
+
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 12px; }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-wrap { position: relative; flex: 1; min-width: 220px; }
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    #search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 42px 0 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    #search-input:focus { border-color: var(--primary); }
+    #clear-search-btn {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 4px 6px;
+    }
+    .sort-wrap { display: flex; gap: 8px; }
+    #sort-select {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    #sort-select:focus { border-color: var(--primary); }
+
+    .category-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .category-strip::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .cat-pill:hover { border-color: var(--primary); }
+    .cat-pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .pill-count { font-size: 12px; opacity: 0.78; font-variant-numeric: tabular-nums; }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Grid & Cards */
+    .jokes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .joke-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .joke-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .joke-num { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; }
+    .joke-text { margin: 0; font-size: 15px; line-height: 1.75; font-weight: 500; white-space: pre-line; }
+
+    .card-actions {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .action-group { display: flex; align-items: center; gap: 6px; }
+    .btn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.15s ease;
+    }
+    .btn-chip:hover { border-color: var(--primary); }
+    .btn-bold { font-weight: 800; }
+    .btn-danger { color: var(--error); }
+    .btn-danger:hover { border-color: var(--error); }
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .btn-icon:hover { border-color: var(--primary); }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .empty-state h2 { margin: 8px 0 6px; font-size: 18px; }
+    .empty-state p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+    .load-more-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+    .footer-inner {
+      padding: 22px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner strong { color: var(--fg); }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links button { background: none; border: none; color: var(--muted); font-size: 13px; }
+    .footer-links button:hover { color: var(--primary); }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-card.wide { max-width: 680px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .modal-close:hover { background: var(--bg); color: var(--fg); }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .form-group label { font-size: 12px; font-weight: 800; }
+    .form-group select, .form-group textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+    .form-group textarea { resize: none; line-height: 1.7; }
+    .form-hint { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+    .theater-stage {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .theater-text { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.75; }
+    .theater-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .theater-hint { margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      z-index: 60;
+      background: var(--fg);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+    @keyframes floatEmoji {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(1.35); }
+    }
+    .card-enter { animation: fadeSlideUp 0.28s ease-out both; }
+    .pop-anim { animation: popScale 0.3s ease-out; }
+    .floating-laugh {
+      position: fixed;
+      pointer-events: none;
+      font-size: 20px;
+      z-index: 9999;
+      animation: floatEmoji 0.75s ease-out forwards;
+    }
+
+    /* Responsive */
+    .mobile-only { display: none; }
+    @media (max-width: 960px) {
+      .jokes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .jokes-grid { grid-template-columns: 1fr; }
+      .hero { padding: 18px; }
+      .hero-copy h1 { font-size: 24px; }
+      .featured-text { font-size: 17px; }
+      .theater-text { font-size: 18px; }
+      .stats { width: 100%; }
+      .desktop-only { display: none !important; }
+      .mobile-only { display: inline-flex; }
+      .brand-sub { display: none; }
+      .theater-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#top" id="brand-home" class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 11c0-3.5 3-6.5 8-6.5s8 3 8 6.5" />
+            <path d="M3 7l3.5 2L9 5l3 4 3-4 2.5 4L21 7" />
+            <circle cx="9" cy="13.5" r="0.9" fill="currentColor" />
+            <circle cx="15" cy="13.5" r="0.9" fill="currentColor" />
+            <path d="M8.5 16.5c1 1.8 2.2 2.5 3.5 2.5s2.5-.7 3.5-2.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">خالد الجوكر</div>
+          <div class="brand-sub">مكتبة الضحك والنكت العربية</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button id="theme-toggle-btn" type="button" class="btn-theme" title="تغيير الوضع">🌙</button>
+        <button id="open-theater-btn" type="button" class="btn-outline desktop-only">
+          <span>▶</span>
+          <span>وضع القراءة</span>
+        </button>
+        <button id="open-add-modal-btn" type="button" class="btn-primary">
+          <span>+</span>
+          <span>أضف نكتة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1>أهلاً بك في عالم <span>خالد الجوكر</span></h1>
+          <p>
+            فرفش وغيّر مودك مع أكثر من <strong id="hero-total-count">129</strong> نكتة مصرية وعربية نظيفة ومضحكة، مرتبة في أقسام سهلة التصفح مع ميزة البحث والحفظ والمشاركة.
+          </p>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div id="stat-total" class="stat-val">129</div>
+            <div class="stat-label">نكتة</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-laughs" class="stat-val accent">0</div>
+            <div class="stat-label">ضحكة</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-favs" class="stat-val">0</div>
+            <div class="stat-label">المفضلة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured">
+        <div class="featured-head">
+          <div class="action-group">
+            <span class="featured-tag">نكتة اللحظة</span>
+            <span id="featured-category" class="cat-badge">نكت مصرية</span>
+          </div>
+          <div class="action-group">
+            <button id="featured-copy-btn" type="button" class="btn-chip">نسخ</button>
+            <button id="featured-laugh-btn" type="button" class="btn-chip btn-bold">
+              <span>😂</span>
+              <span id="featured-laugh-count" class="tabular">0</span>
+            </button>
+            <button id="random-joke-btn" type="button" class="btn-primary">
+              <span>🔀</span>
+              <span>هات نكتة غيرها</span>
+            </button>
+          </div>
+        </div>
+        <p id="featured-text" class="featured-text"></p>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="البحث والتصفية">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="search-input" type="search" placeholder="دوّر على نكتة... (مثلاً: دكتور، امتحان، مراته، موبايل)" />
+          <button id="clear-search-btn" type="button" class="hidden" aria-label="مسح البحث">✕</button>
+        </div>
+
+        <div class="sort-wrap">
+          <select id="sort-select" aria-label="ترتيب النكت">
+            <option value="default">الترتيب: الافتراضي</option>
+            <option value="laughs">الأكثر ضحكاً</option>
+            <option value="short">الأقصر أولاً</option>
+            <option value="long">الأطول أولاً</option>
+            <option value="random">خلط عشوائي</option>
+          </select>
+          <button id="open-theater-mobile-btn" type="button" class="btn-outline mobile-only">▶ عرض</button>
+        </div>
+      </div>
+
+      <div id="category-strip" class="category-strip" role="tablist" aria-label="تصنيفات النكت"></div>
+    </section>
+
+    <div class="results-bar">
+      <div id="results-summary">عرض 0 نكتة</div>
+      <button id="reset-filters-btn" type="button" class="link-btn hidden">عرض كل النكت</button>
+    </div>
+
+    <section id="jokes-grid" class="jokes-grid" aria-live="polite"></section>
+
+    <div id="empty-state" class="empty-state hidden">
+      <div style="font-size:40px">😅</div>
+      <h2>مفيش نكت مطابقة للبحث ده</h2>
+      <p>جرّب كلمة بحث تانية أو اختار قسم تاني أو أضف نكتتك الخاصة!</p>
+      <div class="action-group" style="justify-content:center">
+        <button id="empty-reset-btn" type="button" class="btn-primary">عرض كل النكت</button>
+        <button id="empty-add-btn" type="button" class="btn-outline">أضف نكتة جديدة</button>
+      </div>
+    </div>
+
+    <div id="load-more-wrap" class="load-more-wrap hidden">
+      <button id="load-more-btn" type="button" class="btn-outline">عرض المزيد من النكت</button>
+      <button id="show-all-btn" type="button" class="link-btn">عرض الكل دفعة واحدة</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>خالد الجوكر</strong> — اضحك، الحياة أحلى بالضحكة 😄</div>
+      <div class="footer-links">
+        <button id="footer-random-btn" type="button">نكتة عشوائية</button>
+        <button id="footer-top-btn" type="button">للأعلى ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Add Joke Modal -->
+  <div id="add-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="add-modal-title">أضف نكتة لموقع خالد الجوكر</h2>
+        <button id="close-add-modal-btn" type="button" class="modal-close" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="add-joke-form">
+        <div class="form-group">
+          <label for="new-joke-category">التصنيف</label>
+          <select id="new-joke-category">
+            <option value="egyptian">نكت مصرية</option>
+            <option value="situations">مواقف وطرائف</option>
+            <option value="school">مدارس وجامعات</option>
+            <option value="work">شغل وموظفين</option>
+            <option value="family">متزوجين وعائلات</option>
+            <option value="short">نكت سريعة</option>
+            <option value="tech">تكنولوجيا ونت</option>
+            <option value="wordplay">ألش وذكاء</option>
+            <option value="kids">نكت أطفال</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="new-joke-text">اكتب النكتة</label>
+          <textarea id="new-joke-text" rows="4" required maxlength="600" placeholder="مرة واحد..."></textarea>
+          <div class="form-hint">
+            <span>يتم حفظ نكتتك محلياً على جهازك</span>
+            <span id="char-count" class="tabular">0 / 600</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancel-add-btn" class="btn-outline">إلغاء</button>
+          <button type="submit" class="btn-primary">نشر النكتة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Theater Modal -->
+  <div id="theater-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="theater-title">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div class="action-group">
+          <h2 id="theater-title" style="color:var(--primary);font-size:15px">وضع القراءة السريعة</h2>
+          <span id="theater-counter" class="cat-badge tabular">1 / 129</span>
+        </div>
+        <button id="close-theater-btn" type="button" class="modal-close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="theater-stage">
+        <span id="theater-cat" style="font-size:12px;color:var(--muted);font-weight:700"></span>
+        <p id="theater-text" class="theater-text"></p>
+      </div>
+
+      <div class="theater-controls">
+        <div class="action-group">
+          <button id="theater-prev-btn" type="button" class="btn-outline">← السابقة</button>
+          <button id="theater-next-btn" type="button" class="btn-primary">التالية →</button>
+        </div>
+        <div class="action-group">
+          <button id="theater-laugh-btn" type="button" class="btn-chip btn-bold">
+            <span>😂</span>
+            <span id="theater-laugh-count" class="tabular">0</span>
+          </button>
+          <button id="theater-fav-btn" type="button" class="btn-icon" aria-label="إضافة للمفضلة">🤍</button>
+          <button id="theater-copy-btn" type="button" class="btn-chip">نسخ</button>
+        </div>
+      </div>
+
+      <p class="theater-hint">يمكنك استخدام الأسهم يمين ويسار للتنقل أو Esc للإغلاق</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(function () {
+      'use strict';
+
+      const CATEGORIES = [
+        { id: 'all', name: 'الكل', emoji: '🃏' },
+        { id: 'egyptian', name: 'نكت مصرية', emoji: '🇪🇬' },
+        { id: 'situations', name: 'مواقف وطرائف', emoji: '😂' },
+        { id: 'school', name: 'مدارس وجامعات', emoji: '📚' },
+        { id: 'work', name: 'شغل وموظفين', emoji: '💼' },
+        { id: 'family', name: 'متزوجين وعائلات', emoji: '🏠' },
+        { id: 'short', name: 'نكت سريعة', emoji: '⚡' },
+        { id: 'tech', name: 'تكنولوجيا ونت', emoji: '📱' },
+        { id: 'wordplay', name: 'ألش وذكاء', emoji: '🧠' },
+        { id: 'kids', name: 'نكت أطفال', emoji: '🎈' },
+        { id: 'favorites', name: 'المفضلة', emoji: '❤️' }
+      ];
+
+      const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+      const BASE_JOKES = [
+        // ── نكت مصرية (20) ──
+        { cat: 'egyptian', text: 'مرة واحد راح للدكتور قاله: يا دكتور أنا كل ما أشرب شاي عيني بتوجعني. الدكتور بصله وقاله: يا سيدي طلّع المعلقة من الكوباية!' },
+        { cat: 'egyptian', text: 'واحد بخيل اشترى لابنه آلة حاسبة وشال منها زرار الضرب.. قاله عشان متتعودش على الفلوس الكتير!' },
+        { cat: 'egyptian', text: 'مرة واحد نام متأخر، صحي لقى الحلم خلص فكتبله كومنت: ملحقناش!' },
+        { cat: 'egyptian', text: 'واحد راح يشتري ساعة لاقاها غالية، قال للبياع: طب مفيش خمس دقايق بس؟' },
+        { cat: 'egyptian', text: 'القهوجي بيسأل الزبون: تحب الشاي خفيف ولا تقيل؟ الزبون قاله: هاته متوسط عشان مش جاي أشيل حديد!' },
+        { cat: 'egyptian', text: 'مرة واحد كسول جداً راح يقدم على شغل، المدير قاله: إيه مميزاتك؟ قاله: ممكن أشتغل وأنا نايم.. المدير قاله: ده إحنا كنا هنشيلك! قاله: تمام بس شيلوني بشويش عشان الضهر!' },
+        { cat: 'egyptian', text: 'واحد دخل محل حلويات قال للبياع: عندك جاتوه؟ قاله: أيوه. قاله: طب عندك كنافة؟ قاله: أيوه. قاله: ما شاء الله، ربنا يوسّع عليك، أنا ماشي بقى!' },
+        { cat: 'egyptian', text: 'مرة اتنين واقفين في الموقف بيستنوا الميكروباص، الأول قال: لو اتأخر كمان شوية همشي. التاني قاله: وأنا كمان همشي.. فالميكروباص سمعهم وطنشهم!' },
+        { cat: 'egyptian', text: 'واحد بخيل ابنه قاله: بابا أنا عايز 5 جنيه. أبوه قاله: 4 جنيه؟ ليه 3 جنيه؟ إنت فاكر الـ 2 جنيه بييجوا بسهولة؟ خد الجنيه ده وهاتلي الباقي!' },
+        { cat: 'egyptian', text: 'مرة واحد سافر إسكندرية في الشتا لابس تلات جاكيتات، صاحبه قاله: إيه ده كله؟ قاله: أصلهم قالولي الدنيا هناك بتشتي ومش عايز أتفاجئ!' },
+        { cat: 'egyptian', text: 'واحد دخل صيدلية قال للدكتور: عندك دواء للنسيان؟ الدكتور قاله: لأ للأسف. الراجل سكت شوية وقاله: طب أنا كنت عايز إيه أصلاً؟' },
+        { cat: 'egyptian', text: 'المصري لما يروح مطعم شيك ويقرأ المنيو: آه.. البطاطس المحمرة اسمها فرينش فرايز؟ يعني أنا طول عمري بتعشى فرنساوي وأنا مش حاسس!' },
+        { cat: 'egyptian', text: 'مرة واحد فتح محل كشري وسمّاه "الحمد لله"، أي حد يطلع منه يقول: أكلنا عند الحمد لله!' },
+        { cat: 'egyptian', text: 'واحد راح يعالج نفسه من التردد، الدكتور قاله: هتعالج إزاي وأنت متردد؟ قاله: والله مش عارف، أبدأ دلوقتي ولا أستنى بكرة؟' },
+        { cat: 'egyptian', text: 'الراجل: يا أسطى على مهلك إحنا مش مستعجلين! السواق: ده أنا بسوق بالراحة، دا إحنا لسه داخلين الدور التاني من الفردة!' },
+        { cat: 'egyptian', text: 'مرة واحد غني أوي وقع منه جنيه، قعد يدور عليه ساعة، صاحبه قاله: كل ده عشان جنيه؟ قاله: المبدأ يا صاحبي، لو سيبته هيبقى مستريح!' },
+        { cat: 'egyptian', text: 'واحد مصمم دايت قفل التلاجة بالمفتاح، وبعد نص ساعة لاقى نفسه بيفتح باب المطبخ بـ"مفك"!' },
+        { cat: 'egyptian', text: 'المذيع بيسأل راجل في الشارع: إيه أكتر حاجة بتفرحك؟ قاله: لما ألبس جاكيت الشتا وألاقي فيه 50 جنيه من السنة اللي فاتت.. ساعتها بحس إني مستثمر!' },
+        { cat: 'egyptian', text: 'مرة واحد طالع السلم جري، الجيران سألوه: في إيه؟ قالهم: سمعت إنهم قفلوا المصعد.. فخفت يسبقوني!' },
+        { cat: 'egyptian', text: 'واحد راح يعمل تحليل دم، الدكتور قاله: عندك أنيميا. الراجل فرح وقاله: الحمد لله طلعت اسم بنت كيوت، كنت فاكرها حاجة خطيرة!' },
+
+        // ── مواقف وطرائف (15) ──
+        { cat: 'situations', text: 'مرة واحد صحى الفجر لقى حرامي في الشقة، قاله: استنى قبل ما تمشي، لو لقيت فلوس نص بالنص!' },
+        { cat: 'situations', text: 'واحد راح للدكتور قاله: أنا بحس إني شفاف ومحدش شايفني! الدكتور قاله: مين اللي بيتكلم؟ الدور على اللي بعده!' },
+        { cat: 'situations', text: 'مرة واحد نسي ياخد دواء النوم قبل ما ينام، فصحي الساعة 3 الفجر خده ورجع نام تاني!' },
+        { cat: 'situations', text: 'واحد راكب تاكسي قال للسواق: ممكن تشغل التكييف؟ السواق قاله: والله يا بيه الجو حلو أهو، أفتحلك الشباك. قاله: لأ خلي السباك يركبه الأول!' },
+        { cat: 'situations', text: 'مرة واحد دخل سينما ومعاه كيس فشار قد الكنبة، الراجل اللي جنبه قاله: إنت جايب الفيلم ده معاك؟ قاله: لأ أنا جاي أتفرج على الفشار بس!' },
+        { cat: 'situations', text: 'دكتور سنان بيسأل المريض: حاسس بأي ألم؟ المريض: آآآآآه! الدكتور: خلاص يبقى تمام، إحنا في الضرس الصح!' },
+        { cat: 'situations', text: 'مرة واحد اتصل بـ"دليفري" قاله: لو سمحت البيتزا هتوصل بعد قد إيه؟ قاله: نص ساعة. قاله: طب ابعتلي الكاتشب الأول عشان أتعود!' },
+        { cat: 'situations', text: 'واحد كان بيغسل عربيته بالليل، جاره قاله: ليه بتغسلها دلوقتي؟ قاله: عشان تنام نضيفة!' },
+        { cat: 'situations', text: 'مرة واحد راح الجيم أول يوم، سأل الكابتن: أنهي جهاز اللي هيخليني أخس بسرعة؟ الكابتن شاورله على الباب وقاله: ده!' },
+        { cat: 'situations', text: 'واحد جاع بالليل أوي دخل المطبخ لقى نور التلاجة محروق، فطلع وأكل في الضلمة عشان التلاجة متحسش بحاجة!' },
+        { cat: 'situations', text: 'مرة واحد كان بيلعب شطرنج مع صاحبه ولسه في أول نقلة قاله: كش ملك! صاحبه قاله: ده إحنا لسه رصينا القطع! قاله: أصل الملك بتاعك خايف!' },
+        { cat: 'situations', text: 'واحد بيحكي لصاحبه: أمبارح حلمت إني رايح المريخ. صاحبه قاله: وأنا حلمت إني مستنيك في المطار. قاله: طب معملتش ليه شاي هناك؟' },
+        { cat: 'situations', text: 'مرة واحد أضاع نظارته فلبس نظارة تانية عشان يدور عليها، ولما لقاها نسي كانت ليه لابس التانية!' },
+        { cat: 'situations', text: 'واحد وقف على الميزان في الصيدلية، الميزان طلعله ورقة مكتوب عليها: لو سمحت واحد واحد!' },
+        { cat: 'situations', text: 'مرة واحد سأل الحلاق: شعري ليه بيقع؟ الحلاق قاله: عشان مش لاقي حاجة يمسك فيها في دماغك الفاضية دي!' },
+
+        // ── مدارس وجامعات (15) ──
+        { cat: 'school', text: 'المدرس بيسأل الطالب: ليه جيت متأخر؟ الطالب: والله يا أستاذ الطريق كان فيه يافطة مكتوب عليها "هدّي السرعة"!' },
+        { cat: 'school', text: 'الأستاذ: إيه الفرق بين الكسلان والنشيط؟ الطالب: الكسلان بيقول يا ريت أذاكر، والنشيط بيقول هبدأ بكرة!' },
+        { cat: 'school', text: 'الطالب في الامتحان: يا مراقب السؤال التالت مش واضح. المراقب: ما هو مش واضح لحد، ده أسلوب الامتحان!' },
+        { cat: 'school', text: 'المدرس: لو معاك 5 تفاحات واديت صاحبك 2، يتبقى كام؟ الطالب: يتبقى 5 عشان أنا مش بحب أدّي حد حاجة!' },
+        { cat: 'school', text: 'أستاذ التاريخ بيسأل الطالب: متى بدأت الحرب العالمية التانية؟ الطالب: والله يا أستاذ أنا مكنتش حاضر، بس أسأل جدي!' },
+        { cat: 'school', text: 'الطالب بيسأل دكتور الجامعة: يا دكتور المحاضرة دي داخلة في الامتحان؟ الدكتور: لأ، إحنا بنشرحها عشان نتسلى!' },
+        { cat: 'school', text: 'واحد بيسأل صاحبه بعد الامتحان: عملت إيه؟ قاله: سلمت الورقة نضيفة عشان مضايقش المصحح!' },
+        { cat: 'school', text: 'الأب: ليه جايب صفر في الجغرافيا؟ الابن: يا بابا هما قالولي ارسم خريطة، وأنا مش عايز أشتغل في السياحة!' },
+        { cat: 'school', text: 'المعلم: قول جملة فيها كلمة "موز". الطالب: أكلت برتقال! المعلم: وفين الموز؟ الطالب: في السلة يا أستاذ!' },
+        { cat: 'school', text: 'طالب قاعد في آخر فصل ونايم، المدرس صحاه وقاله: قول حاجة عن الأكسجين. الطالب: مهم أوي يا أستاذ، لولاه مكنتش هنام النهارده!' },
+        { cat: 'school', text: 'الأم: بتذاكر ليه قدام التلفزيون؟ الابن: عشان لو نسيت معلومة ألاقيها في الفاصل الإعلاني!' },
+        { cat: 'school', text: 'أستاذ اللغة العربية: أعرب "نام الولد على السرير". الطالب: نام: فعل ماضي مريح، والولد: فاعل غلبان، وعلى السرير: مكان حلو أوي!' },
+        { cat: 'school', text: 'طالب اتسأل في امتحان الشفوي: تعرف إيه عن الفيزياء؟ قاله: دي مادة تقيلة على القلب زي الجاذبية!' },
+        { cat: 'school', text: 'المدرس: عايز تلات حيوانات في قارة أفريقيا. الطالب: أسد وزرافة.. وصاحبه الأسد التاني!' },
+        { cat: 'school', text: 'في الجامعة، الدكتور بيقول: اللي مش فاهم يرفع إيده. الفصل كله رفع إيده. الدكتور قال: ممتاز، يبقى المشكلة في المنهج مش فيكم!' },
+
+        // ── شغل وموظفين (12) ──
+        { cat: 'work', text: 'المدير بيسأل الموظف: ليه جيت متأخر النهارده؟ الموظف: أصلي حلمت إني في الشغل وخفت أقطع الحلم!' },
+        { cat: 'work', text: 'موظف بيقول لمديره: يا فندم مرتبي مبيكفيش لنص الشهر! المدير: بسيطة، خليك شغال نص شهر!' },
+        { cat: 'work', text: 'المدير: ليه نايم على المكتب؟ الموظف: والله يا فندم أنا مش نايم، أنا بعمل فحص جودة للترابيزة!' },
+        { cat: 'work', text: 'الموظف الجديد في الإنترفيو: إيه أكبر نقطة ضعف عندك؟ قاله: إني صريح زيادة. المدير: ده مش ضعف! الموظف: ما أنا مش فارق معايا رأيك أصلاً!' },
+        { cat: 'work', text: 'المدير بيسأل الموظفين: مين هنا بيحب شغله؟ واحد رفع إيده. المدير قاله: ممتاز! خد شغل الباقيين كمان!' },
+        { cat: 'work', text: 'موظف قدم طلب إجازة 30 يوم، المدير قاله: ليه ده كله؟ قاله: أصل السنة فيها 12 شهر ومش عايز أتعبهم معايا!' },
+        { cat: 'work', text: 'أصعب 3 حاجات في الحياة: الفيزياء، الكيمياء، وإن المدير يقولك "ممكن دقيقة؟" يوم الخميس الساعة 4:59!' },
+        { cat: 'work', text: 'موظف دخل على المدير وقاله: يا فندم عايز زيادة. المدير: بس إنت بتتأخر كل يوم! الموظف: طب ما الزيادة هتخليني أجري عشان ألحق!' },
+        { cat: 'work', text: 'الفرق بين الموظف يوم الأحد ويوم الخميس زي الفرق بين الموبايل وهو 5% والباقي 100%!' },
+        { cat: 'work', text: 'واحد كتب في الـ CV: "أعمل جيداً تحت الضغط".. ولما اشتغل قالولوا فيه ضغط، قالهم: لأ أنا قصدي الضغط الجوي!' },
+        { cat: 'work', text: 'المدير في الاجتماع: لازم نفكر بره الصندوق! موظف: تمام يا فندم، نبدأ بإيميل نلغي بيه الاجتماع؟' },
+        { cat: 'work', text: 'موظف لزميله: أنا مستغرب إزاي بتشرب 6 فناجين قهوة في اليوم؟ قاله: عشان لو شربت 5 هنام في نص الاجتماع!' },
+
+        // ── متزوجين وعائلات (15) ──
+        { cat: 'family', text: 'الزوجة: إنت مش بتتكلم معايا زي زمان! الزوج: يا حبيبتي إحنا بقينا نفهم بعض بالنظرة.. بس إنتي نظرتك دايماً بتخوّف!' },
+        { cat: 'family', text: 'الزوج: هعملك مفاجأة النهارده! الزوجة: بجد؟ هتجبلي هدية؟ الزوج: لأ، هنزل الكيس بتاع الزبالة من غير ما تقوليلي!' },
+        { cat: 'family', text: 'الأب: ليه الفاتورة عالية أوي الشهر ده؟ الأم: عشان الأولاد بيحبوا ينوّروا مستقبلهم!' },
+        { cat: 'family', text: 'الزوجة: لو خسيت 10 كيلو هتحبني أكتر؟ الزوج: أنا بحبك في كل حالاتك.. بس الميزان هو اللي بيزعل!' },
+        { cat: 'family', text: 'الزوج: يا حبيبتي إيه الأكل الحلو ده؟ الزوجة: بجد عجبك؟ الزوج: طبعاً، قوليلي رقم المطعم بسرعة!' },
+        { cat: 'family', text: 'الزوجة: أنا نسيت أحط ملح في الشوربة. الزوج: ولا يهمك، ده كده بقت ديتوكس!' },
+        { cat: 'family', text: 'في كل بيت عربي، كلمة "طيب هنشوف" من الأب معناها رسمياً: لأ!' },
+        { cat: 'family', text: 'الأم لما تدور على حاجة في البيت: لو قمت أنا ولقيتها هتشوف! وفعلاً بتلاقيها في نفس المكان اللي أنا بصيت فيه 4 مرات!' },
+        { cat: 'family', text: 'الزوج: أنا رايح ألعب كورة مع صحابي. الزوجة: طب خليك جاهز بعد ساعة هنجيب حاجات من السوبر ماركت. الزوج: خلاص الماتش اتلغى!' },
+        { cat: 'family', text: 'الزوجة: إنت دايماً بتنسى عيد جوازنا! الزوج: إزاي بس؟ هو إمتى؟' },
+        { cat: 'family', text: 'الأب بيسأل ابنه: ليه سبت المروحة شغالة؟ الابن: عشان الهوا ميتعبش!' },
+        { cat: 'family', text: 'الزوجة: عايزاك تختار، أنا ولا الماتش؟ الزوج: يا حبيبتي ده نهائي، وإنتي في قلبي كل يوم!' },
+        { cat: 'family', text: 'الجدة لما تشوف حفيدها خس شوية: يا حبيبي إنت بتاكل إيه؟ ده إنت بقيت زي الشوكة! رغم إنه زايد 4 كيلو!' },
+        { cat: 'family', text: 'الزوج: أنا عايز أسافر أغيّر جو. الزوجة: خدني معاك. الزوج: ما هو أنا عايز أغيّر الجو كله مش نصه!' },
+        { cat: 'family', text: 'العائلة كلها متفقة على حاجة واحدة: أول ما الماتش أو المسلسل يبدأ، الكل فجأة بيفتكر حاجة مهمة محتاجين يتكلموا فيها!' },
+
+        // ── نكت سريعة (16) ──
+        { cat: 'short', text: 'ليه البطريق مبيستحماش في البرد؟ عشان مش لاقي سخان!' },
+        { cat: 'short', text: 'مرة قطة دخلت المطبخ وقعت في الدقيق، طلعت تقول: مياو.. أنا خبز!' },
+        { cat: 'short', text: 'ليه النحلة بتشتغل دايماً؟ عشان مفيش عندها إجازة مرضية!' },
+        { cat: 'short', text: 'مرة سمكة كانت عايزة تعرف الوقت، لبست ساعة.. بس غرقت!' },
+        { cat: 'short', text: 'إيه أكتر حيوان متواضع؟ السلحفاة، دايماً ماشية على قدّها!' },
+        { cat: 'short', text: 'ليه الثلاجة دايماً هادية؟ عشان أعصابها باردة!' },
+        { cat: 'short', text: 'مرة كباية مية دخلت الامتحان وقعت.. عشان كانت ملوّثة!' },
+        { cat: 'short', text: 'إيه هو الحيوان اللي بيحب التصوير؟ الزرافة عشان دايماً عاملة بوز طويل!' },
+        { cat: 'short', text: 'ليه الشجر بيغير ورقه في الخريف؟ عشان بيغيّر الديكور!' },
+        { cat: 'short', text: 'مرة تفاحة وقعت من الشجرة، قالت: يا ساتر دي الجاذبية شغالة النهارده!' },
+        { cat: 'short', text: 'إيه الفرق بين البطاطس والكمبيوتر؟ الكمبيوتر فيه شيبس والبطاطس بتتعمل شيبس!' },
+        { cat: 'short', text: 'مرة بطة فتحت محل ملابس وسمّته: كواك براند!' },
+        { cat: 'short', text: 'ليه الموزة بتلبس أصفر؟ عشان الجو دايماً عندها صيف!' },
+        { cat: 'short', text: 'مرة ديك صحي متأخر قال: معلش يا جماعة، السحور كان تقيل!' },
+        { cat: 'short', text: 'إيه أكتر حرف مؤدب؟ حرف الـ (أ)، عشان دايماً بيبدأ الكلام!' },
+        { cat: 'short', text: 'ليه الشمس بتغيب بالليل؟ عشان تدّي القمر فرصة يعمل لايف!' },
+
+        // ── تكنولوجيا ونت (12) ──
+        { cat: 'tech', text: 'لما الراوتر يفصل في البيت، الأسرة كلها بتخرج من الأوض ويتعرفوا على بعض من جديد: إيه ده، إنت كبرت كده إمتى؟' },
+        { cat: 'tech', text: 'واحد عمل باسورد "نسيتها".. عشان كل ما ينساها الموقع يفكّره بيها!' },
+        { cat: 'tech', text: 'الموبايل لما البطارية توصل 1%: وداعاً يا صديقي.. ويفصل في نص أهم رسالة في حياتك!' },
+        { cat: 'tech', text: 'قالوا زمان: الصاحب وقت الضيق. دلوقتي: الصاحب هو اللي معاه شاحن تايب سي أصلي!' },
+        { cat: 'tech', text: 'أخطر رسالة ممكن توصلك في الشغل أو من صاحبك: "ممكن أسألك سؤال بصراحة؟" وبعدها يختفي 10 دقايق وهو بيكتب!' },
+        { cat: 'tech', text: 'جدي سألني: إيه هي "السحابة" اللي بتشيل عليها صورك؟ قولتله دي في السما يا جدي. قاللي: طب لما تمطر الصور هتتبّل؟' },
+        { cat: 'tech', text: 'واحد مسح كل التطبيقات اللي مش بيستخدمها، لقى التليفون نفسه بيقوله: طب وأنا كمان؟' },
+        { cat: 'tech', text: 'أكبر كدبة في عصر الإنترنت: "قرأت وأوافق على الشروط والأحكام"!' },
+        { cat: 'tech', text: 'الواي فاي في البيت زي الموظف الكسول: شغال 100% طول ما مش محتاجه، وأول ما تعمل مكالمة مهمة ياخد بريك!' },
+        { cat: 'tech', text: 'مكتوب: "اضغط أي زرار للمتابعة".. فضلت أدور ساعة على زرار اسمه "أي"!' },
+        { cat: 'tech', text: 'صاحبي بعتلي 45 رسالة ورا بعض عبارة عن كلمة واحدة في كل سطر، قلتله: إنت بتكتب بالـ SMS ولا إيه؟!' },
+        { cat: 'tech', text: 'لما حد يقولك "أنا حاططلك لايك".. متفرحش أوي، ساعات بتكون ضغطة غلط وهو بيقلب!' },
+
+        // ── ألش وذكاء (12) ──
+        { cat: 'wordplay', text: 'مرة مهندس بنى بيت على شكل مربع.. لما سألوه ليه؟ قالهم عشان الدنيا مش بتدي حد دور داير!' },
+        { cat: 'wordplay', text: 'إيه الشيء اللي كل ما تاخد منه يكبر؟ الحفرة! (ودي كمان زي مصاريف آخر الشهر!)' },
+        { cat: 'wordplay', text: 'قالوا لواحد: الدنيا دوّارة. قالهم: طب ليه أنا واقف في نفس الطابور؟' },
+        { cat: 'wordplay', text: 'مرة واحد فتح شركة برمجة وسمّاها "هارد وير"، عشان يخلّي المنافسين في سوفت حيرة!' },
+        { cat: 'wordplay', text: 'طبيب عيون اتجوز محامية.. خلفوا ولد بيشوف الحق من على بُعد 6 متر!' },
+        { cat: 'wordplay', text: 'صاحب مطعم بيقول للزبون: الشوربة النهارده "فوق الوصف". الزبون: تمام هاتلي الوصف بس عشان جعان!' },
+        { cat: 'wordplay', text: 'ليه الـ 6 كانت خايفة من الـ 7؟ عشان الـ 7 تمانيه تسعه (بالانجليزي بتشتغل أحسن، بس إحنا بنمشيها)!' },
+        { cat: 'wordplay', text: 'واحد سأل الفيلسوف: إيه سر السعادة؟ قاله: إنك متناقشش واحد لسه صاحي من النوم قبل ما يشرب القهوة!' },
+        { cat: 'wordplay', text: 'حاجة بتجري ومش بتمشي؟ المية! وحاجة تانية بتجري ومش بتمشي؟ الفلوس في إيدك أول الشهر!' },
+        { cat: 'wordplay', text: 'مرة واحد اشترى عربية كهرباء، بس سابها عند الميكانيكي عشان يظبط الفيشة!' },
+        { cat: 'wordplay', text: 'الفرق بين التفاؤل والتشاؤم: المتفائل بيشوف نص الكوباية المليان، والمتشائم بيشوف الفاتورة بتاعة المية!' },
+        { cat: 'wordplay', text: 'واحد دخل مكتبة قال للبياع: عندك كتاب "كيف تكسب مليون جنيه"؟ البياع قاله: لأ، أصل لو عندي كنت قفلت المحل!' },
+
+        // ── نكت أطفال (12) ──
+        { cat: 'kids', text: 'طفل بيسأل أبوه: بابا، ليه السمك مبيتكلمش؟ الأب: جرب تحط راسك في المية وتتكلم!' },
+        { cat: 'kids', text: 'الطفل لأمه: ماما أنا عايز أنام متأخر زي الكبار! الأم: ماشي يا حبيبي، بس هتصحى تروح الشغل وتدفع الفواتير؟ الطفل: تصبحي على خير!' },
+        { cat: 'kids', text: 'ولد صغير شاف جده بيشرب شاي بالنعناع، قاله: يا جدو الشوربة دي فيها ورق شجر!' },
+        { cat: 'kids', text: 'الأم لابنها الصغير: ليه مكلتش السبانخ؟ الابن: عشان يا ماما باباي مكنش بياكلها إلا لما يبقى فيه خناقة!' },
+        { cat: 'kids', text: 'طفل بيسأل معلمته: يا مس، لو عملت حاجة غلط ومكنش قصدي، هتزعلي مني؟ المعلمة: لأ يا حبيبي. الطفل: طب أنا نسيت أعمل الواجب!' },
+        { cat: 'kids', text: 'بنت صغيرة رسمت قطة ليها 5 رجلين، باباها قالها: دي ليه 5؟ قالتله: عشان لو واحدة وجعتها تمشي بالباقي!' },
+        { cat: 'kids', text: 'طفل راح البقالة قاله: عمو عندك شوكولاتة؟ قاله: أيوه. قاله: طب شيلها عشان متسيحش وأنا هاجي بكرة!' },
+        { cat: 'kids', text: 'الطفل لأبوه: بابا هو القمر بييجي إزاي؟ الأب: بالليل يا حبيبي. الطفل: طب بيدفع تذكرة؟' },
+        { cat: 'kids', text: 'طفل لقى أبوه بيصلّح اللمبة، قاله: بابا هي اللمبة دي فيها كم سنة؟ الأب: مش كتير، ليه؟ قاله: عشان نعملها عيد ميلاد!' },
+        { cat: 'kids', text: 'ولد صغير دخل المطبخ لقى أمه بتقشر بصل وبتعيط، قالها: ماما هو البصل عملك حاجة وحشة؟' },
+        { cat: 'kids', text: 'الأم: اغسل سنانك قبل ما تنام يا حبيبي! الطفل: طب يا ماما ما أنا هتصحى الصبح آكل فطار، نغسلها مرة واحدة في السنة!' },
+        { cat: 'kids', text: 'طفل بيسأل صاحبه: تفتكر الفيل بيخاف من النملة؟ صاحبه قاله: لأ طبعاً، ده بيخاف يدوّس عليها بس!' }
+      ];
+
+      // Storage helpers (safe in sandboxed iframes)
+      const STORAGE_KEY = 'khaled_el_joker_state_v1';
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { favs: [], laughs: {}, userJokes: [] };
+          const parsed = JSON.parse(raw);
+          return {
+            favs: Array.isArray(parsed.favs) ? parsed.favs : [],
+            laughs: parsed.laughs && typeof parsed.laughs === 'object' ? parsed.laughs : {},
+            userJokes: Array.isArray(parsed.userJokes) ? parsed.userJokes : []
+          };
+        } catch (e) {
+          return { favs: [], laughs: {}, userJokes: [] };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            favs: Array.from(favSet),
+            laughs: laughCounts,
+            userJokes
+          }));
+        } catch (e) {
+          // ignore storage quota / privacy errors
+        }
+      }
+
+      const persisted = loadState();
+      const favSet = new Set(persisted.favs);
+      const laughCounts = persisted.laughs;
+      let userJokes = persisted.userJokes;
+
+      function getAllJokes() {
+        const base = BASE_JOKES.map((j, idx) => ({
+          id: 'b_' + (idx + 1),
+          num: idx + 1,
+          cat: j.cat,
+          text: j.text,
+          isUser: false
+        }));
+        const custom = userJokes.map((j, idx) => ({
+          id: j.id,
+          num: base.length + idx + 1,
+          cat: j.cat,
+          text: j.text,
+          isUser: true
+        }));
+        return [...custom.reverse(), ...base];
+      }
+
+      // App UI state
+      let activeCategory = 'all';
+      let searchQuery = '';
+      let sortMode = 'default';
+      let randomOrderMap = new Map();
+      let visibleLimit = 18;
+      let featuredId = 'b_1';
+      let theaterIndex = 0;
+      let currentFiltered = [];
+      let toastTimer = null;
+
+      // DOM refs
+      const els = {
+        heroTotalCount: document.getElementById('hero-total-count'),
+        statTotal: document.getElementById('stat-total'),
+        statLaughs: document.getElementById('stat-laughs'),
+        statFavs: document.getElementById('stat-favs'),
+        featuredCategory: document.getElementById('featured-category'),
+        featuredText: document.getElementById('featured-text'),
+        featuredLaughBtn: document.getElementById('featured-laugh-btn'),
+        featuredLaughCount: document.getElementById('featured-laugh-count'),
+        featuredCopyBtn: document.getElementById('featured-copy-btn'),
+        randomJokeBtn: document.getElementById('random-joke-btn'),
+        searchInput: document.getElementById('search-input'),
+        clearSearchBtn: document.getElementById('clear-search-btn'),
+        sortSelect: document.getElementById('sort-select'),
+        categoryStrip: document.getElementById('category-strip'),
+        resultsSummary: document.getElementById('results-summary'),
+        resetFiltersBtn: document.getElementById('reset-filters-btn'),
+        jokesGrid: document.getElementById('jokes-grid'),
+        emptyState: document.getElementById('empty-state'),
+        emptyResetBtn: document.getElementById('empty-reset-btn'),
+        emptyAddBtn: document.getElementById('empty-add-btn'),
+        loadMoreWrap: document.getElementById('load-more-wrap'),
+        loadMoreBtn: document.getElementById('load-more-btn'),
+        showAllBtn: document.getElementById('show-all-btn'),
+        addModal: document.getElementById('add-modal'),
+        openAddModalBtn: document.getElementById('open-add-modal-btn'),
+        closeAddModalBtn: document.getElementById('close-add-modal-btn'),
+        cancelAddBtn: document.getElementById('cancel-add-btn'),
+        addJokeForm: document.getElementById('add-joke-form'),
+        newJokeCategory: document.getElementById('new-joke-category'),
+        newJokeText: document.getElementById('new-joke-text'),
+        charCount: document.getElementById('char-count'),
+        theaterModal: document.getElementById('theater-modal'),
+        openTheaterBtn: document.getElementById('open-theater-btn'),
+        openTheaterMobileBtn: document.getElementById('open-theater-mobile-btn'),
+        closeTheaterBtn: document.getElementById('close-theater-btn'),
+        theaterCounter: document.getElementById('theater-counter'),
+        theaterCat: document.getElementById('theater-cat'),
+        theaterText: document.getElementById('theater-text'),
+        theaterPrevBtn: document.getElementById('theater-prev-btn'),
+        theaterNextBtn: document.getElementById('theater-next-btn'),
+        theaterLaughBtn: document.getElementById('theater-laugh-btn'),
+        theaterLaughCount: document.getElementById('theater-laugh-count'),
+        theaterFavBtn: document.getElementById('theater-fav-btn'),
+        theaterCopyBtn: document.getElementById('theater-copy-btn'),
+        footerRandomBtn: document.getElementById('footer-random-btn'),
+        footerTopBtn: document.getElementById('footer-top-btn'),
+        toast: document.getElementById('toast')
+      };
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('show');
+        }, 2100);
+      }
+
+      function spawnFloatingLaugh(el) {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const span = document.createElement('span');
+        span.className = 'floating-laugh';
+        span.textContent = '😂';
+        span.style.left = (rect.left + rect.width / 2) + 'px';
+        span.style.top = (rect.top) + 'px';
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 800);
+      }
+
+      function copyJokeText(text) {
+        const formatted = text + '\n— من موقع خالد الجوكر 🃏';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(formatted).then(() => {
+            showToast('تم نسخ النكتة! ابعتها لصحابك 😂');
+          }).catch(() => fallbackCopy(formatted));
+        } else {
+          fallbackCopy(formatted);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ النكتة! ابعتها لصحابك 😂');
+        } catch (e) {
+          showToast('لم نتمكن من النسخ، انسخها يدوياً');
+        }
+        ta.remove();
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function normalizeArabic(text) {
+        return text
+          .toLowerCase()
+          .replace(/[إأآا]/g, 'ا')
+          .replace(/ى/g, 'ي')
+          .replace(/ة/g, 'ه')
+          .replace(/[\u064B-\u065F]/g, '');
+      }
+
+      function updateStats() {
+        const all = getAllJokes();
+        const totalLaughs = Object.values(laughCounts).reduce((a, b) => a + (Number(b) || 0), 0);
+        els.heroTotalCount.textContent = all.length;
+        els.statTotal.textContent = all.length;
+        els.statLaughs.textContent = totalLaughs;
+        els.statFavs.textContent = favSet.size;
+      }
+
+      function renderCategories() {
+        const all = getAllJokes();
+        const counts = { all: all.length, favorites: favSet.size };
+        for (const j of all) {
+          counts[j.cat] = (counts[j.cat] || 0) + 1;
+        }
+
+        els.categoryStrip.innerHTML = '';
+        for (const cat of CATEGORIES) {
+          const isActive = activeCategory === cat.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.role = 'tab';
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.className = isActive ? 'cat-pill active' : 'cat-pill';
+          btn.innerHTML = `<span>${cat.emoji}</span><span>${cat.name}</span><span class="pill-count">(${counts[cat.id] || 0})</span>`;
+          btn.addEventListener('click', () => {
+            activeCategory = cat.id;
+            visibleLimit = 18;
+            renderCategories();
+            renderJokes();
+          });
+          els.categoryStrip.appendChild(btn);
+        }
+      }
+
+      function getFilteredJokes() {
+        let list = getAllJokes();
+
+        if (activeCategory === 'favorites') {
+          list = list.filter(j => favSet.has(j.id));
+        } else if (activeCategory !== 'all') {
+          list = list.filter(j => j.cat === activeCategory);
+        }
+
+        const q = normalizeArabic(searchQuery.trim());
+        if (q) {
+          list = list.filter(j => normalizeArabic(j.text).includes(q));
+        }
+
+        if (sortMode === 'laughs') {
+          list = [...list].sort((a, b) => (laughCounts[b.id] || 0) - (laughCounts[a.id] || 0));
+        } else if (sortMode === 'short') {
+          list = [...list].sort((a, b) => a.text.length - b.text.length);
+        } else if (sortMode === 'long') {
+          list = [...list].sort((a, b) => b.text.length - a.text.length);
+        } else if (sortMode === 'random') {
+          list = [...list].sort((a, b) => (randomOrderMap.get(a.id) || 0) - (randomOrderMap.get(b.id) || 0));
+        }
+
+        return list;
+      }
+
+      function shuffleOrderMap() {
+        randomOrderMap = new Map();
+        for (const j of getAllJokes()) {
+          randomOrderMap.set(j.id, Math.random());
+        }
+      }
+
+      function renderFeatured() {
+        const all = getAllJokes();
+        const joke = all.find(j => j.id === featuredId) || all[0];
+        if (!joke) return;
+        featuredId = joke.id;
+        const cat = CAT_MAP[joke.cat] || { name: 'نكتة', emoji: '🃏' };
+        els.featuredCategory.textContent = `${cat.emoji} ${cat.name}`;
+        els.featuredText.textContent = joke.text;
+        els.featuredLaughCount.textContent = laughCounts[joke.id] || 0;
+      }
+
+      function pickRandomFeatured(scrollToTop) {
+        const all = getAllJokes();
+        if (all.length === 0) return;
+        let next = all[Math.floor(Math.random() * all.length)];
+        if (all.length > 1) {
+          let tries = 0;
+          while (next.id === featuredId && tries < 6) {
+            next = all[Math.floor(Math.random() * all.length)];
+            tries++;
+          }
+        }
+        featuredId = next.id;
+        renderFeatured();
+        if (scrollToTop) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function handleLaugh(id, triggerEl) {
+        laughCounts[id] = (laughCounts[id] || 0) + 1;
+        saveState();
+        updateStats();
+        spawnFloatingLaugh(triggerEl);
+        if (triggerEl) {
+          triggerEl.classList.remove('pop-anim');
+          void triggerEl.offsetWidth;
+          triggerEl.classList.add('pop-anim');
+        }
+        if (featuredId === id) {
+          els.featuredLaughCount.textContent = laughCounts[id];
+        }
+        // Update matching card button counter without full re-render
+        const counterEl = document.querySelector(`[data-laugh-count="${id}"]`);
+        if (counterEl) {
+          counterEl.textContent = laughCounts[id];
+        }
+        if (!els.theaterModal.classList.contains('hidden')) {
+          const current = currentFiltered[theaterIndex];
+          if (current && current.id === id) {
+            els.theaterLaughCount.textContent = laughCounts[id];
+          }
+        }
+      }
+
+      function handleToggleFav(id) {
+        if (favSet.has(id)) {
+          favSet.delete(id);
+          showToast('تمت الإزالة من المفضلة');
+        } else {
+          favSet.add(id);
+          showToast('تمت الإضافة للمفضلة ❤️');
+        }
+        saveState();
+        updateStats();
+        renderCategories();
+        if (activeCategory === 'favorites') {
+          renderJokes();
+        } else {
+          const favBtn = document.querySelector(`[data-fav-btn="${id}"]`);
+          if (favBtn) {
+            const active = favSet.has(id);
+            favBtn.textContent = active ? '❤️' : '🤍';
+            favBtn.setAttribute('aria-pressed', String(active));
+          }
+        }
+        if (!els.theaterModal.classList.contains('hidden')) {
+          const current = currentFiltered[theaterIndex];
+          if (current && current.id === id) {
+            els.theaterFavBtn.textContent = favSet.has(id) ? '❤️' : '🤍';
+          }
+        }
+      }
+
+      function handleDeleteUserJoke(id) {
+        userJokes = userJokes.filter(j => j.id !== id);
+        favSet.delete(id);
+        delete laughCounts[id];
+        saveState();
+        updateStats();
+        renderCategories();
+        renderJokes();
+        renderFeatured();
+        showToast('تم حذف النكتة');
+      }
+
+      function renderJokes() {
+        currentFiltered = getFilteredJokes();
+        const total = currentFiltered.length;
+        const shown = currentFiltered.slice(0, visibleLimit);
+
+        // Results bar
+        const catName = (CAT_MAP[activeCategory] || { name: 'الكل' }).name;
+        if (searchQuery.trim()) {
+          els.resultsSummary.textContent = `نتائج البحث: ${total} نكتة`;
+        } else if (activeCategory === 'all') {
+          els.resultsSummary.textContent = `عرض ${shown.length} من أصل ${total} نكتة`;
+        } else {
+          els.resultsSummary.textContent = `${catName}: ${total} نكتة`;
+        }
+
+        const hasActiveFilter = activeCategory !== 'all' || searchQuery.trim() !== '';
+        els.resetFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
+
+        if (total === 0) {
+          els.jokesGrid.innerHTML = '';
+          els.emptyState.classList.remove('hidden');
+          els.loadMoreWrap.classList.add('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.jokesGrid.innerHTML = '';
+
+        shown.forEach((joke, idx) => {
+          const cat = CAT_MAP[joke.cat] || { name: 'نكتة', emoji: '🃏' };
+          const isFav = favSet.has(joke.id);
+          const laughs = laughCounts[joke.id] || 0;
+
+          const card = document.createElement('article');
+          card.className = 'joke-card card-enter';
+          card.style.animationDelay = Math.min(idx % 9, 8) * 30 + 'ms';
+
+          card.innerHTML = `
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="cat-badge">
+                  <span>${cat.emoji}</span>
+                  <span>${cat.name}</span>
+                  ${joke.isUser ? '<span class="user-tag">• مضافة</span>' : ''}
+                </span>
+                <span class="joke-num">#${joke.num}</span>
+              </div>
+              <p class="joke-text">${escapeHtml(joke.text)}</p>
+            </div>
+
+            <div class="card-actions">
+              <div class="action-group">
+                <button type="button" data-action="laugh" class="btn-chip btn-bold" title="اضحك!">
+                  <span>😂</span>
+                  <span data-laugh-count="${joke.id}" class="tabular">${laughs}</span>
+                </button>
+                <button type="button" data-action="fav" data-fav-btn="${joke.id}" aria-pressed="${isFav}" class="btn-icon" title="${isFav ? 'إزالة من المفضلة' : 'حفظ في المفضلة'}">${isFav ? '❤️' : '🤍'}</button>
+              </div>
+              <div class="action-group">
+                ${joke.isUser ? '<button type="button" data-action="delete" class="btn-chip btn-danger" title="حذف النكتة">حذف</button>' : ''}
+                <button type="button" data-action="copy" class="btn-chip" title="نسخ النكتة">نسخ</button>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('[data-action="laugh"]').addEventListener('click', (e) => {
+            handleLaugh(joke.id, e.currentTarget);
+          });
+          card.querySelector('[data-action="fav"]').addEventListener('click', () => {
+            handleToggleFav(joke.id);
+          });
+          card.querySelector('[data-action="copy"]').addEventListener('click', () => {
+            copyJokeText(joke.text);
+          });
+          const delBtn = card.querySelector('[data-action="delete"]');
+          if (delBtn) {
+            delBtn.addEventListener('click', () => handleDeleteUserJoke(joke.id));
+          }
+
+          els.jokesGrid.appendChild(card);
+        });
+
+        // Pagination visibility
+        const hasMore = total > visibleLimit;
+        els.loadMoreWrap.classList.toggle('hidden', !hasMore);
+        if (hasMore) {
+          const remaining = total - visibleLimit;
+          els.loadMoreBtn.textContent = `عرض المزيد (${Math.min(18, remaining)} من أصل ${remaining} متبقية)`;
+        }
+      }
+
+      function resetAllFilters() {
+        activeCategory = 'all';
+        searchQuery = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.add('hidden');
+        visibleLimit = 18;
+        renderCategories();
+        renderJokes();
+      }
+
+      // Modal controls
+      function openAddModal() {
+        els.addModal.classList.remove('hidden');
+        els.newJokeText.focus();
+      }
+      function closeAddModal() {
+        els.addModal.classList.add('hidden');
+      }
+
+      function renderTheaterSlide() {
+        if (currentFiltered.length === 0) {
+          currentFiltered = getAllJokes();
+        }
+        if (theaterIndex < 0) theaterIndex = currentFiltered.length - 1;
+        if (theaterIndex >= currentFiltered.length) theaterIndex = 0;
+
+        const joke = currentFiltered[theaterIndex];
+        if (!joke) return;
+        const cat = CAT_MAP[joke.cat] || { name: 'نكتة', emoji: '🃏' };
+        els.theaterCounter.textContent = `${theaterIndex + 1} / ${currentFiltered.length}`;
+        els.theaterCat.textContent = `${cat.emoji} ${cat.name} • #${joke.num}`;
+        els.theaterText.textContent = joke.text;
+        els.theaterLaughCount.textContent = laughCounts[joke.id] || 0;
+        els.theaterFavBtn.textContent = favSet.has(joke.id) ? '❤️' : '🤍';
+      }
+
+      function openTheater() {
+        if (currentFiltered.length === 0) {
+          currentFiltered = getAllJokes();
+        }
+        theaterIndex = 0;
+        renderTheaterSlide();
+        els.theaterModal.classList.remove('hidden');
+      }
+      function closeTheater() {
+        els.theaterModal.classList.add('hidden');
+      }
+
+      // Event Listeners
+      els.randomJokeBtn.addEventListener('click', () => pickRandomFeatured(false));
+      els.footerRandomBtn.addEventListener('click', () => pickRandomFeatured(true));
+      els.footerTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      els.featuredLaughBtn.addEventListener('click', (e) => handleLaugh(featuredId, e.currentTarget));
+      els.featuredCopyBtn.addEventListener('click', () => copyJokeText(els.featuredText.textContent));
+
+      els.searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        els.clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        visibleLimit = 18;
+        renderJokes();
+      });
+
+      els.clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.add('hidden');
+        visibleLimit = 18;
+        renderJokes();
+        els.searchInput.focus();
+      });
+
+      els.sortSelect.addEventListener('change', (e) => {
+        sortMode = e.target.value;
+        if (sortMode === 'random') {
+          shuffleOrderMap();
+        }
+        visibleLimit = 18;
+        renderJokes();
+      });
+
+      els.resetFiltersBtn.addEventListener('click', resetAllFilters);
+      els.emptyResetBtn.addEventListener('click', resetAllFilters);
+      els.emptyAddBtn.addEventListener('click', openAddModal);
+
+      els.loadMoreBtn.addEventListener('click', () => {
+        visibleLimit += 18;
+        renderJokes();
+      });
+      els.showAllBtn.addEventListener('click', () => {
+        visibleLimit = 9999;
+        renderJokes();
+      });
+
+      // Add modal events
+      els.openAddModalBtn.addEventListener('click', openAddModal);
+      els.closeAddModalBtn.addEventListener('click', closeAddModal);
+      els.cancelAddBtn.addEventListener('click', closeAddModal);
+      els.addModal.addEventListener('click', (e) => {
+        if (e.target === els.addModal) closeAddModal();
+      });
+
+      els.newJokeText.addEventListener('input', () => {
+        els.charCount.textContent = `${els.newJokeText.value.length} / 600`;
+      });
+
+      els.addJokeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = els.newJokeText.value.trim();
+        const cat = els.newJokeCategory.value;
+        if (text.length < 5) {
+          showToast('اكتب نكتة أطول شوية يا جوكر!');
+          return;
+        }
+        const newJoke = {
+          id: 'u_' + Date.now(),
+          cat,
+          text
+        };
+        userJokes.push(newJoke);
+        saveState();
+        els.newJokeText.value = '';
+        els.charCount.textContent = '0 / 600';
+        closeAddModal();
+        activeCategory = 'all';
+        searchQuery = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.add('hidden');
+        sortMode = 'default';
+        els.sortSelect.value = 'default';
+        featuredId = newJoke.id;
+        updateStats();
+        renderCategories();
+        renderFeatured();
+        renderJokes();
+        showToast('تم نشر نكتتك بنجاح على خالد الجوكر 🎉');
+      });
+
+      // Theater modal events
+      els.openTheaterBtn.addEventListener('click', openTheater);
+      els.openTheaterMobileBtn.addEventListener('click', openTheater);
+      els.closeTheaterBtn.addEventListener('click', closeTheater);
+      els.theaterModal.addEventListener('click', (e) => {
+        if (e.target === els.theaterModal) closeTheater();
+      });
+      els.theaterPrevBtn.addEventListener('click', () => {
+        theaterIndex -= 1;
+        renderTheaterSlide();
+      });
+      els.theaterNextBtn.addEventListener('click', () => {
+        theaterIndex += 1;
+        renderTheaterSlide();
+      });
+      els.theaterLaughBtn.addEventListener('click', (e) => {
+        const joke = currentFiltered[theaterIndex];
+        if (joke) handleLaugh(joke.id, e.currentTarget);
+      });
+      els.theaterFavBtn.addEventListener('click', () => {
+        const joke = currentFiltered[theaterIndex];
+        if (joke) handleToggleFav(joke.id);
+      });
+      els.theaterCopyBtn.addEventListener('click', () => {
+        const joke = currentFiltered[theaterIndex];
+        if (joke) copyJokeText(joke.text);
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAddModal();
+          closeTheater();
+        } else if (!els.theaterModal.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') {
+            theaterIndex += 1;
+            renderTheaterSlide();
+          } else if (e.key === 'ArrowRight') {
+            theaterIndex -= 1;
+            renderTheaterSlide();
+          }
+        }
+      });
+
+      
+      // Theme toggle (standalone browser support)
+      const THEME_KEY = 'khaled_el_joker_theme';
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        if (themeBtn) {
+          themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+          themeBtn.title = t === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن';
+        }
+      }
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+      if (!savedTheme) {
+        savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      applyTheme(savedTheme);
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        });
+      }
+
+      // Initial boot
+      updateStats();
+      renderCategories();
+      renderFeatured();
+      renderJokes();
+    })();
+  
+  </script>
+</body>
+</html>
