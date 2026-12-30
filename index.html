@@ -575,10 +575,6 @@
           <span>▶</span>
           <span>وضع القراءة</span>
         </button>
-        <button id="open-add-modal-btn" type="button" class="btn-primary">
-          <span>+</span>
-          <span>أضف نكتة</span>
-        </button>
       </div>
     </div>
   </header>
@@ -667,11 +663,10 @@
     <div id="empty-state" class="empty-state hidden">
       <div style="font-size:40px">😅</div>
       <h2>مفيش نكت مطابقة للبحث ده</h2>
-      <p>جرّب كلمة بحث تانية أو اختار قسم تاني أو أضف نكتتك الخاصة!</p>
+      <p>جرّب كلمة بحث تانية أو اختار قسم تاني!</p>
       <div class="action-group" style="justify-content:center">
         <button id="empty-reset-btn" type="button" class="btn-primary">عرض كل النكت</button>
-        <button id="empty-add-btn" type="button" class="btn-outline">أضف نكتة جديدة</button>
-      </div>
+</div>
     </div>
 
     <div id="load-more-wrap" class="load-more-wrap hidden">
@@ -689,44 +684,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Add Joke Modal -->
-  <div id="add-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="add-modal-title">أضف نكتة لموقع خالد الجوكر</h2>
-        <button id="close-add-modal-btn" type="button" class="modal-close" aria-label="إغلاق">✕</button>
-      </div>
-      <form id="add-joke-form">
-        <div class="form-group">
-          <label for="new-joke-category">التصنيف</label>
-          <select id="new-joke-category">
-            <option value="egyptian">نكت مصرية</option>
-            <option value="situations">مواقف وطرائف</option>
-            <option value="school">مدارس وجامعات</option>
-            <option value="work">شغل وموظفين</option>
-            <option value="family">متزوجين وعائلات</option>
-            <option value="short">نكت سريعة</option>
-            <option value="tech">تكنولوجيا ونت</option>
-            <option value="wordplay">ألش وذكاء</option>
-            <option value="kids">نكت أطفال</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="new-joke-text">اكتب النكتة</label>
-          <textarea id="new-joke-text" rows="4" required maxlength="600" placeholder="مرة واحد..."></textarea>
-          <div class="form-hint">
-            <span>يتم حفظ نكتتك محلياً على جهازك</span>
-            <span id="char-count" class="tabular">0 / 600</span>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" id="cancel-add-btn" class="btn-outline">إلغاء</button>
-          <button type="submit" class="btn-primary">نشر النكتة</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- Theater Modal -->
   <div id="theater-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="theater-title">
@@ -939,15 +896,14 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return { favs: [], laughs: {}, userJokes: [] };
+          if (!raw) return { favs: [], laughs: {} };
           const parsed = JSON.parse(raw);
           return {
             favs: Array.isArray(parsed.favs) ? parsed.favs : [],
-            laughs: parsed.laughs && typeof parsed.laughs === 'object' ? parsed.laughs : {},
-            userJokes: Array.isArray(parsed.userJokes) ? parsed.userJokes : []
+            laughs: parsed.laughs && typeof parsed.laughs === 'object' ? parsed.laughs : {}
           };
         } catch (e) {
-          return { favs: [], laughs: {}, userJokes: [] };
+          return { favs: [], laughs: {} };
         }
       }
 
@@ -955,8 +911,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             favs: Array.from(favSet),
-            laughs: laughCounts,
-            userJokes
+            laughs: laughCounts
           }));
         } catch (e) {
           // ignore storage quota / privacy errors
@@ -966,24 +921,13 @@
       const persisted = loadState();
       const favSet = new Set(persisted.favs);
       const laughCounts = persisted.laughs;
-      let userJokes = persisted.userJokes;
-
-      function getAllJokes() {
-        const base = BASE_JOKES.map((j, idx) => ({
+function getAllJokes() {
+        return BASE_JOKES.map((j, idx) => ({
           id: 'b_' + (idx + 1),
           num: idx + 1,
           cat: j.cat,
-          text: j.text,
-          isUser: false
+          text: j.text
         }));
-        const custom = userJokes.map((j, idx) => ({
-          id: j.id,
-          num: base.length + idx + 1,
-          cat: j.cat,
-          text: j.text,
-          isUser: true
-        }));
-        return [...custom.reverse(), ...base];
       }
 
       // App UI state
@@ -1018,18 +962,9 @@
         jokesGrid: document.getElementById('jokes-grid'),
         emptyState: document.getElementById('empty-state'),
         emptyResetBtn: document.getElementById('empty-reset-btn'),
-        emptyAddBtn: document.getElementById('empty-add-btn'),
         loadMoreWrap: document.getElementById('load-more-wrap'),
         loadMoreBtn: document.getElementById('load-more-btn'),
         showAllBtn: document.getElementById('show-all-btn'),
-        addModal: document.getElementById('add-modal'),
-        openAddModalBtn: document.getElementById('open-add-modal-btn'),
-        closeAddModalBtn: document.getElementById('close-add-modal-btn'),
-        cancelAddBtn: document.getElementById('cancel-add-btn'),
-        addJokeForm: document.getElementById('add-joke-form'),
-        newJokeCategory: document.getElementById('new-joke-category'),
-        newJokeText: document.getElementById('new-joke-text'),
-        charCount: document.getElementById('char-count'),
         theaterModal: document.getElementById('theater-modal'),
         openTheaterBtn: document.getElementById('open-theater-btn'),
         openTheaterMobileBtn: document.getElementById('open-theater-mobile-btn'),
@@ -1264,18 +1199,6 @@
         }
       }
 
-      function handleDeleteUserJoke(id) {
-        userJokes = userJokes.filter(j => j.id !== id);
-        favSet.delete(id);
-        delete laughCounts[id];
-        saveState();
-        updateStats();
-        renderCategories();
-        renderJokes();
-        renderFeatured();
-        showToast('تم حذف النكتة');
-      }
-
       function renderJokes() {
         currentFiltered = getFilteredJokes();
         const total = currentFiltered.length;
@@ -1319,7 +1242,6 @@
                 <span class="cat-badge">
                   <span>${cat.emoji}</span>
                   <span>${cat.name}</span>
-                  ${joke.isUser ? '<span class="user-tag">• مضافة</span>' : ''}
                 </span>
                 <span class="joke-num">#${joke.num}</span>
               </div>
@@ -1335,7 +1257,6 @@
                 <button type="button" data-action="fav" data-fav-btn="${joke.id}" aria-pressed="${isFav}" class="btn-icon" title="${isFav ? 'إزالة من المفضلة' : 'حفظ في المفضلة'}">${isFav ? '❤️' : '🤍'}</button>
               </div>
               <div class="action-group">
-                ${joke.isUser ? '<button type="button" data-action="delete" class="btn-chip btn-danger" title="حذف النكتة">حذف</button>' : ''}
                 <button type="button" data-action="copy" class="btn-chip" title="نسخ النكتة">نسخ</button>
               </div>
             </div>
@@ -1350,10 +1271,6 @@
           card.querySelector('[data-action="copy"]').addEventListener('click', () => {
             copyJokeText(joke.text);
           });
-          const delBtn = card.querySelector('[data-action="delete"]');
-          if (delBtn) {
-            delBtn.addEventListener('click', () => handleDeleteUserJoke(joke.id));
-          }
 
           els.jokesGrid.appendChild(card);
         });
@@ -1378,14 +1295,6 @@
       }
 
       // Modal controls
-      function openAddModal() {
-        els.addModal.classList.remove('hidden');
-        els.newJokeText.focus();
-      }
-      function closeAddModal() {
-        els.addModal.classList.add('hidden');
-      }
-
       function renderTheaterSlide() {
         if (currentFiltered.length === 0) {
           currentFiltered = getAllJokes();
@@ -1450,9 +1359,7 @@
 
       els.resetFiltersBtn.addEventListener('click', resetAllFilters);
       els.emptyResetBtn.addEventListener('click', resetAllFilters);
-      els.emptyAddBtn.addEventListener('click', openAddModal);
-
-      els.loadMoreBtn.addEventListener('click', () => {
+els.loadMoreBtn.addEventListener('click', () => {
         visibleLimit += 18;
         renderJokes();
       });
@@ -1460,51 +1367,6 @@
         visibleLimit = 9999;
         renderJokes();
       });
-
-      // Add modal events
-      els.openAddModalBtn.addEventListener('click', openAddModal);
-      els.closeAddModalBtn.addEventListener('click', closeAddModal);
-      els.cancelAddBtn.addEventListener('click', closeAddModal);
-      els.addModal.addEventListener('click', (e) => {
-        if (e.target === els.addModal) closeAddModal();
-      });
-
-      els.newJokeText.addEventListener('input', () => {
-        els.charCount.textContent = `${els.newJokeText.value.length} / 600`;
-      });
-
-      els.addJokeForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = els.newJokeText.value.trim();
-        const cat = els.newJokeCategory.value;
-        if (text.length < 5) {
-          showToast('اكتب نكتة أطول شوية يا جوكر!');
-          return;
-        }
-        const newJoke = {
-          id: 'u_' + Date.now(),
-          cat,
-          text
-        };
-        userJokes.push(newJoke);
-        saveState();
-        els.newJokeText.value = '';
-        els.charCount.textContent = '0 / 600';
-        closeAddModal();
-        activeCategory = 'all';
-        searchQuery = '';
-        els.searchInput.value = '';
-        els.clearSearchBtn.classList.add('hidden');
-        sortMode = 'default';
-        els.sortSelect.value = 'default';
-        featuredId = newJoke.id;
-        updateStats();
-        renderCategories();
-        renderFeatured();
-        renderJokes();
-        showToast('تم نشر نكتتك بنجاح على خالد الجوكر 🎉');
-      });
-
       // Theater modal events
       els.openTheaterBtn.addEventListener('click', openTheater);
       els.openTheaterMobileBtn.addEventListener('click', openTheater);
@@ -1536,7 +1398,6 @@
       // Keyboard shortcuts
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          closeAddModal();
           closeTheater();
         } else if (!els.theaterModal.classList.contains('hidden')) {
           if (e.key === 'ArrowLeft') {
