@@ -548,6 +548,114 @@
       .brand-sub { display: none; }
       .theater-hint { display: none; }
     }
+
+    /* Ad Slots */
+    .ad-slot {
+      margin: 20px 0;
+      padding: 16px;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 96px;
+      box-shadow: var(--shadow);
+    }
+    .ad-slot-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    /* Header User Pill */
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-logout {
+      background: transparent;
+      border: none;
+      color: var(--error);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .btn-logout:hover { background: rgba(198, 40, 40, 0.1); }
+
+    /* Login Modal */
+    .login-card {
+      max-width: 420px;
+      width: 92%;
+      padding: 24px;
+    }
+    .login-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .login-sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .login-field {
+      margin-bottom: 14px;
+      text-align: right;
+    }
+    .login-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .login-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 14px;
+      outline: none;
+    }
+    .login-field input:focus {
+      border-color: var(--primary);
+    }
+    .login-error {
+      color: var(--error);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .btn-login-submit {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .btn-login-submit:hover { background: var(--primary-hover); }
   </style>
 </head>
 <body>
@@ -570,6 +678,10 @@
       </a>
 
       <div class="header-actions">
+        <div id="user-info" class="user-pill hidden">
+          <span id="user-name-display"></span>
+          <button id="logout-btn" type="button" class="btn-logout">خروج</button>
+        </div>
         <button id="theme-toggle-btn" type="button" class="btn-theme" title="تغيير الوضع">🌙</button>
         <button id="open-theater-btn" type="button" class="btn-outline desktop-only">
           <span>▶</span>
@@ -601,6 +713,10 @@
           <div class="stat-box">
             <div id="stat-favs" class="stat-val">0</div>
             <div class="stat-label">المفضلة</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-visitors" class="stat-val tabular">...</div>
+            <div class="stat-label">زائر</div>
           </div>
         </div>
       </div>
@@ -673,6 +789,12 @@
       <button id="load-more-btn" type="button" class="btn-outline">عرض المزيد من النكت</button>
       <button id="show-all-btn" type="button" class="link-btn">عرض الكل دفعة واحدة</button>
     </div>
+
+    <!-- مساحة إعلانية سفلية (ضع كود Google AdSense أو Adsterra هنا) -->
+    <div id="ad-slot-bottom" class="ad-slot" aria-label="مساحة إعلانية">
+      <span class="ad-slot-badge">إعلان</span>
+      <div>مساحة إعلانية جاهزة — يمكنك وضع كود Google AdSense أو Adsterra هنا</div>
+    </div>
   </main>
 
   <footer>
@@ -684,6 +806,26 @@
       </div>
     </div>
   </footer>
+
+  <!-- Login Gate Modal -->
+  <div id="login-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-card login-card">
+      <h2 id="login-modal-title" class="login-title">مرحباً بك في خالد الجوكر 😄</h2>
+      <p class="login-sub">سجّل دخولك الآن للاستمتاع بـ 500 نكتة مصرية وعربية مجاناً.</p>
+      <form id="login-form" novalidate>
+        <div class="login-field">
+          <label for="login-name">الاسم</label>
+          <input id="login-name" type="text" placeholder="اكتب اسمك هنا" required autocomplete="name" />
+        </div>
+        <div class="login-field">
+          <label for="login-contact">رقم الموبايل أو البريد الإلكتروني</label>
+          <input id="login-contact" type="text" placeholder="01xxxxxxxxx أو example@mail.com" required />
+        </div>
+        <div id="login-error" class="login-error hidden"></div>
+        <button type="submit" class="btn-login-submit">دخول للموقع</button>
+      </form>
+    </div>
+  </div>
 
   <!-- Theater Modal -->
   <div id="theater-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="theater-title">
@@ -1789,6 +1931,119 @@ els.loadMoreBtn.addEventListener('click', () => {
           try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
         });
       }
+
+      // Visitor Counter (Global via CounterAPI with localStorage fallback)
+      const VISITS_KEY = 'khaled_el_joker_visits';
+      const visitorsEl = document.getElementById('stat-visitors');
+      (async function updateVisitorCounter() {
+        let fallbackCount = 1;
+        try {
+          fallbackCount = parseInt(localStorage.getItem(VISITS_KEY) || '0', 10) + 1;
+          localStorage.setItem(VISITS_KEY, String(fallbackCount));
+        } catch (e) {}
+
+        try {
+          const res = await fetch('https://api.counterapi.dev/v1/khaled-el-joker/visits/up');
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data.count === 'number' && visitorsEl) {
+              visitorsEl.textContent = data.count.toLocaleString('ar-EG');
+              return;
+            }
+          }
+        } catch (e) {}
+        if (visitorsEl) {
+          visitorsEl.textContent = fallbackCount.toLocaleString('ar-EG');
+        }
+      })();
+
+      // Login Gate
+      const USER_KEY = 'khaled_el_joker_user';
+      const loginModal = document.getElementById('login-modal');
+      const loginForm = document.getElementById('login-form');
+      const loginNameInput = document.getElementById('login-name');
+      const loginContactInput = document.getElementById('login-contact');
+      const loginError = document.getElementById('login-error');
+      const userInfo = document.getElementById('user-info');
+      const userNameDisplay = document.getElementById('user-name-display');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      function showLoginGate() {
+        if (loginModal) {
+          loginModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+        if (userInfo) userInfo.classList.add('hidden');
+      }
+
+      const OWNER_EMAIL = 'salamaabonar144@gmail.com';
+
+      function hideLoginGate(user) {
+        if (loginModal) {
+          loginModal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+        const isOwner = user && user.contact && user.contact.trim().toLowerCase() === OWNER_EMAIL;
+        if (userInfo && userNameDisplay && user) {
+          userNameDisplay.textContent = (isOwner ? '👑 بريميوم | ' : 'أهلاً، ') + user.name;
+          userInfo.classList.remove('hidden');
+        }
+        const adSlotBottom = document.getElementById('ad-slot-bottom');
+        if (adSlotBottom) {
+          if (isOwner) {
+            adSlotBottom.classList.add('hidden');
+          } else {
+            adSlotBottom.classList.remove('hidden');
+          }
+        }
+      }
+
+      function checkAuth() {
+        let savedUser = null;
+        try {
+          const raw = localStorage.getItem(USER_KEY);
+          if (raw) savedUser = JSON.parse(raw);
+        } catch (e) {}
+        if (savedUser && savedUser.name && savedUser.contact) {
+          hideLoginGate(savedUser);
+        } else {
+          showLoginGate();
+        }
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (loginNameInput.value || '').trim();
+          const contact = (loginContactInput.value || '').trim();
+          if (name.length < 2) {
+            loginError.textContent = 'من فضلك اكتب اسمك (حرفين على الأقل).';
+            loginError.classList.remove('hidden');
+            return;
+          }
+          if (contact.length < 4) {
+            loginError.textContent = 'من فضلك اكتب رقم الموبايل أو البريد الإلكتروني بشكل صحيح.';
+            loginError.classList.remove('hidden');
+            return;
+          }
+          loginError.classList.add('hidden');
+          const user = { name, contact, loggedAt: new Date().toISOString() };
+          try {
+            localStorage.setItem(USER_KEY, JSON.stringify(user));
+          } catch (err) {}
+          hideLoginGate(user);
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          try { localStorage.removeItem(USER_KEY); } catch (e) {}
+          if (loginForm) loginForm.reset();
+          showLoginGate();
+        });
+      }
+
+      checkAuth();
 
       // Initial boot
       updateStats();
